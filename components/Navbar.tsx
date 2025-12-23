@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Menu, X, ChevronRight } from 'lucide-react';
+import { Menu, X, ChevronRight, Moon, Sun } from 'lucide-react';
 
 interface NavbarProps {
   scrolled: boolean;
@@ -8,6 +8,10 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ scrolled }) => {
   const [isOpen, setIsOpen] = React.useState(false);
+  const [dark, setDark] = React.useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
+  React.useEffect(() => {
+    document.body.classList.toggle('dark', dark);
+  }, [dark]);
 
   const navLinks = [
     { name: 'Écosystème', href: '#ecosystem' },
@@ -38,6 +42,9 @@ const Navbar: React.FC<NavbarProps> = ({ scrolled }) => {
                 {link.name}
               </a>
             ))}
+            <button onClick={() => setDark(d => !d)} className="ml-4 p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-yellow-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all" aria-label="Basculer mode sombre">
+              {dark ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
             <button className="bg-[#007FFF] text-white px-6 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-[#0047AB] transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-blue-500/20">
               Rejoindre
               <ChevronRight size={16} />

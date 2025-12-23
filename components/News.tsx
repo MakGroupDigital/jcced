@@ -23,11 +23,15 @@ const News: React.FC = () => {
             className="group bg-white rounded-[2rem] overflow-hidden border border-slate-100 hover:shadow-2xl transition-all duration-500 flex flex-col"
           >
             <div className="relative h-64 overflow-hidden">
-              <img 
-                src={item.image} 
-                alt={item.title} 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-              />
+              <picture>
+                <source srcSet={item.image.replace('.jpg', '.webp')} type="image/webp" />
+                <img 
+                  src={item.image} 
+                  alt={item.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                  loading="lazy"
+                />
+              </picture>
               <div className="absolute top-6 left-6 flex gap-2">
                 <span className="bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest text-[#007FFF] flex items-center gap-2">
                   <Tag size={12} />

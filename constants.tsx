@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Users, Globe, Briefcase, TrendingUp } from 'lucide-react';
 import { ProvinceBranch, NewsItem, Stat } from './types';

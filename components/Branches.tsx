@@ -54,7 +54,10 @@ const Branches: React.FC = () => {
                   <div className="flex -space-x-3">
                     {[1,2,3].map(i => (
                       <div key={i} className={`w-10 h-10 rounded-full border-2 border-white overflow-hidden bg-slate-200`}>
-                        <img src={`https://picsum.photos/seed/member${idx}${i}/100`} alt="Member" className="w-full h-full object-cover" />
+                        <picture>
+                          <source srcSet={`https://picsum.photos/seed/member${idx}${i}/100.webp`} type="image/webp" />
+                          <img src={`https://picsum.photos/seed/member${idx}${i}/100`} alt="Member" className="w-full h-full object-cover" loading="lazy" />
+                        </picture>
                       </div>
                     ))}
                     <div className="w-10 h-10 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">

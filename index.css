@@ -1,0 +1,14 @@
+/* Animations boutons et liens */
+a, button {
+  transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+a:hover, a:focus {
+  color: #007FFF;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  filter: drop-shadow(0 2px 8px #007fff22);
+}
+button:hover, button:focus {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px 0 #007fff33;
+}

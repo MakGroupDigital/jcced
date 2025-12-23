@@ -55,13 +55,16 @@ const Hero: React.FC = () => {
                   <div className="h-1 w-full bg-white/5 rounded mt-4"></div>
                   <div className="h-1 w-2/3 bg-white/5 rounded mt-2"></div>
                 </div>
-                
                 {/* High quality portrait placeholder */}
-                <img 
-                  src="https://picsum.photos/seed/congo/800/1000" 
-                  alt="DRC Entrepreneur"
-                  className="w-full h-full object-cover rounded-2xl mix-blend-overlay opacity-80"
-                />
+                <picture>
+                  <source srcSet="https://picsum.photos/seed/congo/800/1000.webp" type="image/webp" />
+                  <img 
+                    src="https://picsum.photos/seed/congo/800/1000" 
+                    alt="DRC Entrepreneur"
+                    className="w-full h-full object-cover rounded-2xl mix-blend-overlay opacity-80"
+                    loading="lazy"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent rounded-2xl"></div>
                 <div className="absolute bottom-8 left-8 text-white">
                   <p className="text-sm font-bold opacity-70 mb-1">MEMBER SPOTLIGHT</p>
